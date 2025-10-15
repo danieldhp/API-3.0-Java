@@ -1,13 +1,13 @@
 package cieloecommerce.sdk.ecommerce.request;
 
+import java.io.IOException;
+
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
+
 import cieloecommerce.sdk.Environment;
 import cieloecommerce.sdk.Merchant;
 import cieloecommerce.sdk.ecommerce.RecurrentSale;
-import cieloecommerce.sdk.ecommerce.Sale;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.methods.HttpGet;
-
-import java.io.IOException;
 
 public class QueryRecurrentSaleRequest extends AbstractSaleRequest<String, RecurrentSale> {
     public QueryRecurrentSaleRequest(Merchant merchant, Environment environment) {
@@ -19,7 +19,7 @@ public class QueryRecurrentSaleRequest extends AbstractSaleRequest<String, Recur
         String url = environment.getApiQueryURL() + "1/RecurrentPayment/" + recurrentPaymentId;
 
         HttpGet request = new HttpGet(url);
-        HttpResponse response = sendRequest(request);
+        CloseableHttpResponse response = sendRequest(request);
 
         return readResponse(response, RecurrentSale.class);
     }

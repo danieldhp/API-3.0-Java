@@ -19,6 +19,8 @@ public class Payment {
 	private RecurrentPayment recurrentPayment;
 	@SerializedName("CreditCard")
 	private CreditCard creditCard;
+	@SerializedName("DebitCard")
+	private DebitCard debitCard;
 	@SerializedName("Tid")
 	private String tid;
 	@SerializedName("ProofOfSale")
@@ -27,6 +29,8 @@ public class Payment {
 	private String authorizationCode;
 	@SerializedName("SoftDescriptor")
 	private String softDescriptor = "";
+	@SerializedName("PaymentFacilitator")
+	private PaymentFacilitator paymentFacilitator;
 	@SerializedName("ReturnUrl")
 	private String returnUrl;
 	@SerializedName("Provider")
@@ -37,7 +41,7 @@ public class Payment {
 	private Type type;
 	@SerializedName("Amount")
 	private Integer amount;
-	@SerializedName("ReceiveDate")
+	@SerializedName("ReceivedDate")
 	private String receivedDate;
 	@SerializedName("CapturedAmount")
 	private Integer capturedAmount;
@@ -69,6 +73,30 @@ public class Payment {
 	private String digitableLine;
 	@SerializedName("Address")
 	private String address;
+	@SerializedName("BoletoNumber")
+	private String boletoNumber;
+	@SerializedName("Assignor")
+	private String assignor;
+	@SerializedName("Demonstrative")
+	private String demonstrative;
+	@SerializedName("Identification")
+	private String identification;
+	@SerializedName("Instructions")
+	private String instructions;
+	@SerializedName("AuthenticationUrl")
+	private String authenticationUrl;
+	@SerializedName("VoidedAmount")
+	private Integer voidedAmount;
+	@SerializedName("VoidedDate")
+	private String voidedDate;
+	@SerializedName("SolutionType")
+	private PaymentSolutionType solutionType;
+	@SerializedName("QrCodeBase64Image")
+	private String qrCodeBase64Image;
+	@SerializedName("ExternalAuthentication")
+	private ExternalAuthentication externalAuthentication;
+	@SerializedName("InitiatedTransactionIndicator")
+	private InitiatedTransactionIndicator initiatedTransactionIndicator;
 
 	public Payment(Integer amount, Integer installments) {
 		setAmount(amount);
@@ -85,6 +113,14 @@ public class Payment {
 
 		return getCreditCard();
 	}
+
+	public DebitCard debitCard(String securityCode, String brand) {
+		setType(Type.DebitCard);
+		setDebitCard(new DebitCard(securityCode, brand));
+
+		return getDebitCard();
+	}
+
 
 	public RecurrentPayment recurrentPayment(boolean authorizeNow) {
 		setRecurrentPayment(new RecurrentPayment(authorizeNow));
@@ -107,6 +143,10 @@ public class Payment {
 
 	public String getAuthorizationCode() {
 		return authorizationCode;
+	}
+
+	public String getAuthenticationUrl() {
+		return authenticationUrl;
 	}
 
 	public Payment setAuthorizationCode(String authorizationCode) {
@@ -152,6 +192,15 @@ public class Payment {
 	public Payment setCreditCard(CreditCard creditCard) {
 		this.creditCard = creditCard;
 		return this;
+	}
+
+	public Payment setDebitCard(DebitCard debitCard) {
+		this.debitCard = debitCard;
+		return this;
+	}
+
+	public DebitCard getDebitCard() {
+		return debitCard;
 	}
 
 	public Currency getCurrency() {
@@ -280,6 +329,13 @@ public class Payment {
 		return this;
 	}
 
+	public PaymentFacilitator getPaymentFacilitator() { return paymentFacilitator; }
+
+	public Payment setPaymentFacilitator(PaymentFacilitator paymentFacilitator) {
+		this.paymentFacilitator = paymentFacilitator;
+		return this;
+	}
+
 	public Integer getStatus() {
 		return status;
 	}
@@ -333,6 +389,42 @@ public class Payment {
 		return this;
 	}
 
+	public String getBoletoNumber() {
+		return boletoNumber;
+	}
+
+	public Payment setBoletoNumber(String boletoNumber) {
+		this.boletoNumber = boletoNumber;
+		return this;
+	}
+
+	public String getDemonstrative() {
+		return demonstrative;
+	}
+
+	public Payment setDemonstrative(String demonstrative) {
+		this.demonstrative = demonstrative;
+		return this;
+	}
+
+	public String getIdentification() {
+		return identification;
+	}
+
+	public Payment setIdentification(String identification) {
+		this.identification = identification;
+		return this;
+	}
+
+	public String getInstructions() {
+		return instructions;
+	}
+
+	public Payment setInstructions(String instructions) {
+		this.instructions = instructions;
+		return this;
+	}
+
 	public String getDigitableLine() {
 		return digitableLine;
 	}
@@ -357,15 +449,110 @@ public class Payment {
 		return url;
 	}
 
+	public Integer getVoidedAmount() {
+		return voidedAmount;
+	}
+
+	public String getVoidedDate() {
+		return voidedDate;
+	}
+
+	public PaymentSolutionType getSolutionType() {
+		return solutionType;
+	}
+
+	public Payment setSolutionType(PaymentSolutionType solutionType) {
+		this.solutionType = solutionType;
+		return this;
+	}
+
+	public String getQrCodeBase64Image() {
+		return qrCodeBase64Image;
+	}
+
+	public void setQrCodeBase64Image(String qrCodeBase64Image) {
+		this.qrCodeBase64Image = qrCodeBase64Image;
+	}
+
 	public enum Provider {
 		Bradesco, BancoDoBrasil, Simulado
 	}
 
 	public enum Type {
-		CreditCard, DebitCard, ElectronicTransfer, Boleto
+		CreditCard, DebitCard, ElectronicTransfer, Boleto, QRCode
 	}
 
 	public enum Currency {
 		BRL, USD, MXN, COP, CLP, ARS, PEN, EUR, PYN, UYU, VEB, VEF, GBP
+	}
+
+	/**
+	 * Representa os tipos de solução de pagamento aceitos pela Cielo.
+	 * <p>
+	 * Este enum é utilizado para serializar e desserializar o campo JSON
+	 * <b>Payment.SolutionType</b>, obrigatório em transações com a bandeira Elo
+	 * oriundas de link de pagamento.
+	 */
+	public enum PaymentSolutionType {
+	    ExternalLinkPay
+	}
+
+    public ExternalAuthentication getExternalAuthentication() {
+        return externalAuthentication;
+    }
+
+    public Payment setExternalAuthentication(ExternalAuthentication externalAuthentication) {
+        this.externalAuthentication = externalAuthentication;
+		return this;
+    }
+
+	public InitiatedTransactionIndicator getInitiatedTransactionIndicator() {
+		return this.initiatedTransactionIndicator;
+	}
+
+	public Payment setInitiatedTransactionIndicator(InitiatedTransactionIndicator initiatedTransactionIndicator) {
+		this.initiatedTransactionIndicator = initiatedTransactionIndicator;
+		return this;
+	}
+
+	/**
+	 * Categoria do indicador de início da transação. Válido apenas para bandeira Mastercard.
+	 *
+	 * Valores possíveis:
+	 * - “C1”: transação inciada pelo portador do cartão;
+	 * - “M1”: transação recorrente ou parcelada iniciada pela loja;
+	 * - “M2”: transação iniciada pela loja.
+	 */
+	public enum Category {
+		C1,
+		M1,
+		M2
+	}
+
+	/**
+	 * Subcategoria do indicador. Válido apenas para bandeira Mastercard.
+	 * Valores possíveis:
+	 *
+	 * Se InitiatedTransactionIndicator.Category = “C1” ou “M1”
+	 * - CredentialsOnFile
+	 * - StandingOrder
+	 * - Subscription
+	 * - Installment
+	 *
+	 * Se InitiatedTransactionIndicator.Category = “M2”
+	 * - PartialShipment
+	 * - RelatedOrDelayedCharge
+	 * - NoShow
+	 * - Resubmission
+	 */
+	public enum Subcategory {
+		CredentialsOnFile,
+		StandingOrder,
+		Subscription,
+		Installment,
+		PartialShipment,
+		RelatedOrDelayedCharge,
+		NoShow,
+		Resubmission
 	}
 }
